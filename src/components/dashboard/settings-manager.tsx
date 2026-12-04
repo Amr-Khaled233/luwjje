@@ -3,7 +3,7 @@
 import * as React from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useForm, Controller } from 'react-hook-form';
+import { useForm, Controller, type Resolver } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { Plus, Pencil, Trash2, Loader2 } from 'lucide-react';
@@ -53,12 +53,12 @@ export function SettingsManager({ settings, pages }: { settings: SettingsInput; 
   const [pending, setPending] = React.useState(false);
 
   const settingsForm = useForm<SettingsInput>({
-    resolver: zodResolver(settingsSchema),
+    resolver: zodResolver(settingsSchema) as Resolver<SettingsInput>,
     defaultValues: settings,
   });
 
   const pageForm = useForm<PageInput>({
-    resolver: zodResolver(pageSchema),
+    resolver: zodResolver(pageSchema) as Resolver<PageInput>,
     defaultValues: EMPTY_PAGE,
   });
 

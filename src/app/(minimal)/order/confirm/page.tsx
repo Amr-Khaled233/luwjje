@@ -20,11 +20,12 @@ export async function generateMetadata(): Promise<Metadata> {
  * it works even when the shopper opens the link on a different device. This page
  * only reads; it never confirms.
  */
-export default async function OrderConfirmDisplayPage({
-  searchParams,
-}: {
-  searchParams: { token?: string; status?: string };
-}) {
+export default async function OrderConfirmDisplayPage(
+  props: {
+    searchParams: Promise<{ token?: string; status?: string }>;
+  }
+) {
+  const searchParams = await props.searchParams;
   const { locale, t } = await getI18n();
   const token = searchParams.token;
 

@@ -4,7 +4,7 @@ import * as React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useForm } from 'react-hook-form';
+import { useForm, type Resolver } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Check, Loader2, Package, MailCheck } from 'lucide-react';
 import { Button, ButtonLink } from '@/components/ui/button';
@@ -42,7 +42,7 @@ export function CheckoutView({
   const [serverError, setServerError] = React.useState<string | null>(null);
 
   const form = useForm<ShippingInput>({
-    resolver: zodResolver(shippingSchema),
+    resolver: zodResolver(shippingSchema) as Resolver<ShippingInput>,
     defaultValues: {
       fullName: '',
       email: '',

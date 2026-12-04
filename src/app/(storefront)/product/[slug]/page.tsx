@@ -14,11 +14,12 @@ import { jsonLdScript } from '@/lib/json-ld';
 
 export const dynamic = 'force-dynamic';
 
-export async function generateMetadata({
-  params,
-}: {
-  params: { slug: string };
-}): Promise<Metadata> {
+export async function generateMetadata(
+  props: {
+    params: Promise<{ slug: string }>;
+  }
+): Promise<Metadata> {
+  const params = await props.params;
   const locale = await getLocale();
   const product = await getProductBySlug(params.slug, locale);
   if (!product) return { title: 'Not found' };
@@ -38,7 +39,8 @@ export async function generateMetadata({
   };
 }
 
-export default async function ProductPage({ params }: { params: { slug: string } }) {
+export default async function ProductPage(props: { params: Promise<{ slug: string }> }) {
+  const params = await props.params;
   const { locale, t } = await getI18n();
   const product = await getProductBySlug(params.slug, locale);
   if (!product) notFound();

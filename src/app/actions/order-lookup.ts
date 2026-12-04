@@ -20,7 +20,7 @@ export interface LookupState {
 export async function lookupOrders(_prev: LookupState, formData: FormData): Promise<LookupState> {
   const email = String(formData.get('email') ?? '');
 
-  const limit = rateLimit(clientKey('order-lookup'), 10, 10 * 60 * 1000);
+  const limit = rateLimit(await clientKey('order-lookup'), 10, 10 * 60 * 1000);
   if (!limit.ok) {
     return {
       email,

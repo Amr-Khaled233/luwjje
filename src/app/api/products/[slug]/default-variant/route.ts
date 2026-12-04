@@ -5,7 +5,8 @@ import { prisma } from '@/lib/prisma';
  * Resolves the first in-stock variant for Quick Add. Price comes from the
  * database, never from the grid the browser rendered.
  */
-export async function GET(_req: Request, { params }: { params: { slug: string } }) {
+export async function GET(_req: Request, props: { params: Promise<{ slug: string }> }) {
+  const params = await props.params;
   const product = await prisma.product.findUnique({
     where: { slug: params.slug },
     include: {

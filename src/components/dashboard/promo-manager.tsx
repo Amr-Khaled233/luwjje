@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 import { useRouter } from 'next/navigation';
-import { useForm, Controller } from 'react-hook-form';
+import { useForm, Controller, type Resolver } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { Plus, Pencil, Trash2, Loader2, Power } from 'lucide-react';
@@ -65,7 +65,7 @@ export function PromoManager({
   const [pending, setPending] = React.useState(false);
 
   const form = useForm<PromoInput>({
-    resolver: zodResolver(promoSchema),
+    resolver: zodResolver(promoSchema) as Resolver<PromoInput>,
     defaultValues: EMPTY,
   });
 

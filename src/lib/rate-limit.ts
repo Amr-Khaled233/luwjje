@@ -47,8 +47,8 @@ export function rateLimit(key: string, limit: number, windowMs: number): RateLim
 }
 
 /** Best-effort client identity. Behind a proxy this is the forwarded address. */
-export function clientKey(prefix: string) {
-  const h = headers();
+export async function clientKey(prefix: string) {
+  const h = (await headers());
   const ip =
     h.get('x-forwarded-for')?.split(',')[0]?.trim() ??
     h.get('x-real-ip') ??

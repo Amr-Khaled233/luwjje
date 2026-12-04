@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 import { useRouter } from 'next/navigation';
-import { useForm } from 'react-hook-form';
+import { useForm, type Resolver } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { Plus, Pencil, Trash2, Truck, Power } from 'lucide-react';
@@ -70,7 +70,7 @@ export function FreeShippingManager({
   const [pending, setPending] = React.useState(false);
 
   const form = useForm<RuleInput>({
-    resolver: zodResolver(freeShippingSchema),
+    resolver: zodResolver(freeShippingSchema) as Resolver<RuleInput>,
     defaultValues: EMPTY,
   });
 

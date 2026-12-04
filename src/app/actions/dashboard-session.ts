@@ -18,8 +18,8 @@ export interface LoginState {
 }
 
 /** Rough client identity for throttling — good enough behind a single proxy. */
-function clientKey() {
-  const h = headers();
+async function clientKey() {
+  const h = (await headers());
   return (
     h.get('x-forwarded-for')?.split(',')[0]?.trim() ??
     h.get('x-real-ip') ??
@@ -30,7 +30,7 @@ function clientKey() {
 export async function login(_prev: LoginState, formData: FormData): Promise<LoginState> {
   const password = String(formData.get('password') ?? '');
   const next = String(formData.get('next') ?? '/dashboard');
-  const key = clientKey();
+  const key = await clientKey();
   const d = getDashboardDictionary(await getLocale()).login;
 
   if (tooManyAttempts(key)) {
@@ -46,13 +46,13 @@ export async function login(_prev: LoginState, formData: FormData): Promise<Logi
   }
 
   clearAttempts(key);
-  cookies().set(COOKIE_NAME, await newSessionToken(), SESSION_COOKIE_OPTIONS);
+  (await cookies()).set(COOKIE_NAME, await newSessionToken(), SESSION_COOKIE_OPTIONS);
 
   // Only ever redirect inside the dashboard — never to an attacker's URL.
   redirect(next.startsWith('/dashboard') ? next : '/dashboard');
 }
 
 export async function logout() {
-  cookies().delete(COOKIE_NAME);
+  (await cookies()).delete(COOKIE_NAME);
   redirect('/dashboard/login');
 }

@@ -43,7 +43,7 @@ export async function newSessionToken() {
  * reset able to evict whoever prompted it.
  */
 export async function isDashboardUser() {
-  const session = await readSession(cookies().get(COOKIE_NAME)?.value);
+  const session = await readSession((await cookies()).get(COOKIE_NAME)?.value);
   if (!session) return false;
   return session.epoch === (await currentSessionEpoch());
 }

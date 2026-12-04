@@ -7,11 +7,12 @@ import { prisma } from '@/lib/prisma';
 
 export const dynamic = 'force-dynamic';
 
-export default async function AdminStockPage({
-  searchParams,
-}: {
-  searchParams: { filter?: string };
-}) {
+export default async function AdminStockPage(
+  props: {
+    searchParams: Promise<{ filter?: string }>;
+  }
+) {
+  const searchParams = await props.searchParams;
   const d = getDashboardDictionary(await getLocale());
   const variants = await prisma.productVariant.findMany({
     include: {

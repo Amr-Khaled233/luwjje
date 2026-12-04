@@ -21,7 +21,7 @@ export async function getLocale(): Promise<Locale> {
   const fallback: Locale = isLocale(settings?.defaultLocale) ? settings!.defaultLocale : 'en';
   if (settings && !settings.enableArabic) return fallback === 'ar' ? 'en' : fallback;
 
-  const chosen = cookies().get(LOCALE_COOKIE)?.value;
+  const chosen = (await cookies()).get(LOCALE_COOKIE)?.value;
   return isLocale(chosen) ? chosen : fallback;
 }
 

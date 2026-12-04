@@ -31,7 +31,7 @@ export async function requestReset(_prev: ForgotState, _formData: FormData): Pro
   const locale = await getLocale();
   const d = getDashboardDictionary(locale).reset;
 
-  const limit = rateLimit(clientKey('password-reset'), 3, 60 * 60 * 1000);
+  const limit = rateLimit(await clientKey('password-reset'), 3, 60 * 60 * 1000);
   if (!limit.ok) {
     return { error: d.throttled };
   }
@@ -57,7 +57,7 @@ export async function completeReset(_prev: ResetState, formData: FormData): Prom
   const locale = await getLocale();
   const d = getDashboardDictionary(locale).reset;
 
-  const limit = rateLimit(clientKey('password-reset-complete'), 10, 60 * 60 * 1000);
+  const limit = rateLimit(await clientKey('password-reset-complete'), 10, 60 * 60 * 1000);
   if (!limit.ok) return { error: d.throttled };
 
   const parsed = newPasswordSchema.safeParse({
@@ -79,7 +79,7 @@ export async function completeReset(_prev: ResetState, formData: FormData): Prom
 
   // The epoch just moved, so this browser's own session — if it had one — is
   // now stale too. Clearing it avoids a confusing half-signed-in state.
-  cookies().delete(COOKIE_NAME);
+  (await cookies()).delete(COOKIE_NAME);
 
   return { done: true };
 }

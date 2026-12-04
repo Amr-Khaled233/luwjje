@@ -19,11 +19,12 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t.order.confirmed, robots: { index: false } };
 }
 
-export default async function OrderConfirmationPage({
-  params,
-}: {
-  params: { orderNumber: string };
-}) {
+export default async function OrderConfirmationPage(
+  props: {
+    params: Promise<{ orderNumber: string }>;
+  }
+) {
+  const params = await props.params;
   // No accounts, so an order number alone must not reveal a customer's
   // address — this browser must have placed the order or passed the lookup
   // form. Dashboard sessions can always look.

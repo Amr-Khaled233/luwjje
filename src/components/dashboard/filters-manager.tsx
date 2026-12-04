@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 import { useRouter } from 'next/navigation';
-import { useForm, Controller } from 'react-hook-form';
+import { useForm, Controller, type Resolver } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { Plus, Pencil, Trash2, Loader2, Power, ArrowUp, ArrowDown } from 'lucide-react';
@@ -70,11 +70,11 @@ export function FiltersManager({
   const [syncing, setSyncing] = React.useState(false);
 
   const visibilityForm = useForm<VisibilityInput>({
-    resolver: zodResolver(filterVisibilitySchema),
+    resolver: zodResolver(filterVisibilitySchema) as Resolver<VisibilityInput>,
     defaultValues: visibility,
   });
   const rangeForm = useForm<RangeInput>({
-    resolver: zodResolver(priceRangeSchema),
+    resolver: zodResolver(priceRangeSchema) as Resolver<RangeInput>,
     defaultValues: EMPTY_RANGE,
   });
 

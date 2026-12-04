@@ -20,11 +20,12 @@ import { formatPrice, formatDate } from '@/lib/utils';
 
 export const dynamic = 'force-dynamic';
 
-export default async function AdminAnalyticsPage({
-  searchParams,
-}: {
-  searchParams: { from?: string; to?: string };
-}) {
+export default async function AdminAnalyticsPage(
+  props: {
+    searchParams: Promise<{ from?: string; to?: string }>;
+  }
+) {
+  const searchParams = await props.searchParams;
   const locale = await getLocale();
   const d = getDashboardDictionary(locale);
 

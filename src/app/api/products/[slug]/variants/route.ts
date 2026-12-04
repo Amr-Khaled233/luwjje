@@ -7,7 +7,8 @@ import { pick, isLocale } from '@/i18n/config';
  * Prices and stock come from the database, never from the rendered grid, so a
  * stale or sold-out choice can never be added. One variant per colour/size.
  */
-export async function GET(req: Request, { params }: { params: { slug: string } }) {
+export async function GET(req: Request, props: { params: Promise<{ slug: string }> }) {
+  const params = await props.params;
   const localeParam = new URL(req.url).searchParams.get('locale');
   const locale = isLocale(localeParam) ? localeParam : 'en';
 
