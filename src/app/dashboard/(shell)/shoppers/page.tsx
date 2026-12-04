@@ -20,11 +20,12 @@ export const dynamic = 'force-dynamic';
  * counter; a total that includes bots and two-second bounces is not something
  * anyone can act on.
  */
-export default async function AdminShoppersPage({
-  searchParams,
-}: {
-  searchParams: { from?: string; to?: string };
-}) {
+export default async function AdminShoppersPage(
+  props: {
+    searchParams: Promise<{ from?: string; to?: string }>;
+  }
+) {
+  const searchParams = await props.searchParams;
   const locale = await getLocale();
   const d = getDashboardDictionary(locale);
 

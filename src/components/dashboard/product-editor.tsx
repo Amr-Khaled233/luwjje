@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 import { useRouter } from 'next/navigation';
-import { useForm, Controller } from 'react-hook-form';
+import { useForm, Controller, type Resolver } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -95,7 +95,7 @@ export function ProductEditor({
    * button ends up doing nothing at all.
    */
   const form = useForm<ProductFormInput>({
-    resolver: zodResolver(productFormSchema),
+    resolver: zodResolver(productFormSchema) as Resolver<ProductFormInput>,
     defaultValues: EMPTY,
   });
 
@@ -164,7 +164,7 @@ export function ProductEditor({
     el?.scrollIntoView({ behavior: 'smooth', block: 'center' });
   };
 
-  const scrollTo = (ref: React.RefObject<HTMLElement>) => () =>
+  const scrollTo = (ref: React.RefObject<HTMLElement | null>) => () =>
     ref.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
 
   /** Everything wrong with the colourways, phrased for the shop owner. */

@@ -8,7 +8,7 @@ import { LOCALE_COOKIE, isLocale } from '@/i18n/config';
 export async function setLocale(next: string) {
   if (!isLocale(next)) return;
 
-  cookies().set(LOCALE_COOKIE, next, {
+  (await cookies()).set(LOCALE_COOKIE, next, {
     path: '/',
     maxAge: 60 * 60 * 24 * 365,
     sameSite: 'lax',

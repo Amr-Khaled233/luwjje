@@ -9,11 +9,12 @@ import { getSettings } from '@/lib/settings';
 
 export const dynamic = 'force-dynamic';
 
-export default async function AdminOrdersPage({
-  searchParams,
-}: {
-  searchParams: { status?: string };
-}) {
+export default async function AdminOrdersPage(
+  props: {
+    searchParams: Promise<{ status?: string }>;
+  }
+) {
+  const searchParams = await props.searchParams;
   const d = getDashboardDictionary(await getLocale());
   const [orders, settings, governorates] = await Promise.all([
     prisma.order.findMany({

@@ -15,11 +15,12 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t.shop.title };
 }
 
-export default async function ShopPage({
-  searchParams,
-}: {
-  searchParams: Record<string, string | string[] | undefined>;
-}) {
+export default async function ShopPage(
+  props: {
+    searchParams: Promise<Record<string, string | string[] | undefined>>;
+  }
+) {
+  const searchParams = await props.searchParams;
   const get = (k: string) => {
     const v = searchParams[k];
     return typeof v === 'string' && v.length ? v : undefined;

@@ -21,7 +21,7 @@ const OPTIONS = {
 };
 
 async function readList(): Promise<string[]> {
-  const payload = await readToken(cookies().get(COOKIE_NAME)?.value);
+  const payload = await readToken((await cookies()).get(COOKIE_NAME)?.value);
   if (!payload) return [];
   return payload.split(',').filter(Boolean);
 }
@@ -31,7 +31,7 @@ export async function grantOrderAccess(orderNumber: string) {
   const existing = await readList();
   // Newest first, de-duplicated, capped so the cookie cannot grow unbounded.
   const next = [orderNumber, ...existing.filter((n) => n !== orderNumber)].slice(0, MAX_TRACKED);
-  cookies().set(COOKIE_NAME, await signToken(next.join(',')), OPTIONS);
+  (await cookies()).set(COOKIE_NAME, await signToken(next.join(',')), OPTIONS);
 }
 
 export async function canViewOrder(orderNumber: string) {

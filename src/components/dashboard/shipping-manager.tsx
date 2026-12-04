@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 import { useRouter } from 'next/navigation';
-import { useForm, Controller } from 'react-hook-form';
+import { useForm, Controller, type Resolver } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { Plus, Pencil, Trash2, Loader2, Search, Check } from 'lucide-react';
@@ -68,7 +68,7 @@ export function ShippingManager({
   }, [governorates]);
 
   const form = useForm<GovernorateInput>({
-    resolver: zodResolver(governorateSchema),
+    resolver: zodResolver(governorateSchema) as Resolver<GovernorateInput>,
     defaultValues: EMPTY,
   });
 

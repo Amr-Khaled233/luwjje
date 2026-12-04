@@ -4,7 +4,7 @@ import * as React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
-import { useForm } from 'react-hook-form';
+import { useForm, type Resolver } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Minus, Plus, Loader2 } from 'lucide-react';
 import { Button, ButtonLink } from '@/components/ui/button';
@@ -42,7 +42,7 @@ export function CartView({
   const [editing, setEditing] = React.useState<CartItem | null>(null);
 
   const form = useForm<ShippingInput>({
-    resolver: zodResolver(shippingSchema),
+    resolver: zodResolver(shippingSchema) as Resolver<ShippingInput>,
     defaultValues: {
       fullName: '',
       email: '',

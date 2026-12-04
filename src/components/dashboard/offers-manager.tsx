@@ -3,7 +3,7 @@
 import * as React from 'react';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
-import { useForm, Controller } from 'react-hook-form';
+import { useForm, Controller, type Resolver } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { Plus, Pencil, Trash2, Loader2, Check } from 'lucide-react';
@@ -69,7 +69,7 @@ export function OffersManager({
   const [pending, setPending] = React.useState(false);
 
   const bannerForm = useForm<BannerInput>({
-    resolver: zodResolver(bannerSchema),
+    resolver: zodResolver(bannerSchema) as Resolver<BannerInput>,
     defaultValues: EMPTY_BANNER,
   });
 

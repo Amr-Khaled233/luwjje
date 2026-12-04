@@ -15,11 +15,12 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-export default async function DashboardLoginPage({
-  searchParams,
-}: {
-  searchParams: { next?: string };
-}) {
+export default async function DashboardLoginPage(
+  props: {
+    searchParams: Promise<{ next?: string }>;
+  }
+) {
+  const searchParams = await props.searchParams;
   if (await isDashboardUser()) redirect(searchParams.next ?? '/dashboard');
 
   const [settings, locale] = await Promise.all([getSettings(), getLocale()]);

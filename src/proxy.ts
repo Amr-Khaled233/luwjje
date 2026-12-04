@@ -15,7 +15,7 @@ import { COOKIE_NAME, verifySessionToken } from '@/lib/session-token';
  */
 const PUBLIC_PATHS = new Set(['/dashboard/login', '/dashboard/forgot', '/dashboard/reset']);
 
-export async function middleware(req: NextRequest) {
+export async function proxy(req: NextRequest) {
   const { pathname } = req.nextUrl;
 
   if (PUBLIC_PATHS.has(pathname)) return NextResponse.next();

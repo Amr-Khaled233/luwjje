@@ -3,7 +3,7 @@
 import * as React from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useForm, Controller } from 'react-hook-form';
+import { useForm, Controller, type Resolver } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { Plus, Pencil, Trash2, Loader2, Eye, EyeOff, ArrowUp, ArrowDown, ExternalLink } from 'lucide-react';
@@ -53,7 +53,7 @@ export function CategoriesManager({ categories }: { categories: CategoryRow[] })
   const [pending, setPending] = React.useState(false);
 
   const form = useForm<CategoryInput>({
-    resolver: zodResolver(categorySchema),
+    resolver: zodResolver(categorySchema) as Resolver<CategoryInput>,
     defaultValues: EMPTY,
   });
 
