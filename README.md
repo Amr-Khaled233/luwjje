@@ -1,5 +1,9 @@
 # luwjje
 
+![luwjje cover](docs/cover.jpg)
+
+**Live:** https://www.luwjje.com · Bilingual (EN/AR) fashion store running in production, with a full admin dashboard.
+
 A production-ready e-commerce store — Scandinavian minimalism, sharp edges, Parchment and Navy.
 Everything on the storefront is driven by the dashboard; nothing is hardcoded.
 
